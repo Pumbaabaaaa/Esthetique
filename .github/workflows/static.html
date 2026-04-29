@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Esthétique du Bronx - Dossier de reprise</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #09070b, #151019 45%, #2b1024);
+      color: #f8f5f8;
+      line-height: 1.6;
+    }
+
+    html { scroll-behavior: smooth; }
+    .container { width: 92%; max-width: 1200px; margin: 0 auto; }
+
+    header {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      background:
+        radial-gradient(circle at top left, rgba(255, 80, 180, 0.20), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(255, 210, 110, 0.12), transparent 25%),
+        linear-gradient(135deg, #050505, #151019 50%, #2a0d22);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+      padding: 60px 0;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 16px;
+      border: 1px solid rgba(255, 120, 200, 0.35);
+      background: rgba(255, 80, 180, 0.12);
+      color: #ffc2e8;
+      border-radius: 999px;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 64px;
+      line-height: 1;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    h1 span { color: #ff5fbd; }
+
+    .hero p {
+      font-size: 20px;
+      color: #dfd4dd;
+      max-width: 720px;
+      margin-bottom: 28px;
+    }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .tag {
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #f5eef4;
+      font-size: 14px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .stat {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 34px;
+      color: #ff5fbd;
+      margin-bottom: 8px;
+    }
+
+    .stat span {
+      color: #b9aeb7;
+      text-transform: uppercase;
+      font-size: 13px;
+      letter-spacing: 2px;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(12px);
+      background: rgba(10,10,10,0.88);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      gap: 20px;
+    }
+
+    .brand {
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .brand span { color: #ff5fbd; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 14px; }
+
+    .nav-links a {
+      color: #d7d7d7;
+      text-decoration: none;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover { color: #ff9ed7; }
+
+    section {
+      padding: 80px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    h2 { font-size: 40px; margin-bottom: 24px; }
+
+    .intro {
+      max-width: 920px;
+      color: #d8ced6;
+      font-size: 18px;
+      margin-bottom: 35px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+    }
+
+    .card h3 { font-size: 28px; margin-bottom: 14px; color: #ffffff; }
+    .card p, .card li { color: #d8d0d7; font-size: 17px; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .mini-card {
+      background: rgba(255, 95, 189, 0.10);
+      border: 1px solid rgba(255, 95, 189, 0.24);
+      border-radius: 28px;
+      padding: 28px;
+    }
+
+    .mini-card.dark {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .mini-card h3 { margin-bottom: 14px; font-size: 26px; }
+
+    .sommaire {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .sommaire a {
+      display: block;
+      text-decoration: none;
+      color: #f4f4f4;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 22px;
+      border-radius: 22px;
+      transition: 0.2s;
+    }
+
+    .sommaire a:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 95, 189, 0.35);
+      color: #ff9ed7;
+    }
+
+    ul { padding-left: 20px; margin-top: 10px; }
+    li + li { margin-top: 8px; }
+
+    footer {
+      padding: 30px 0 45px;
+      text-align: center;
+      color: #8d8d8d;
+      font-size: 14px;
+    }
+
+    @media (max-width: 980px) {
+      .hero, .cards, .grid-3, .sommaire { grid-template-columns: 1fr; }
+      h1 { font-size: 44px; }
+      h2 { font-size: 32px; }
+      .hero p, .intro, .card p, .card li { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <div class="brand">Esthétique <span>du Bronx</span></div>
+      <div class="nav-links">
+        <a href="#sommaire">Sommaire</a>
+        <a href="#direction">Direction</a>
+        <a href="#vision">Vision</a>
+        <a href="#motivations">Motivations</a>
+        <a href="#organisation">Organisation</a>
+        <a href="#objectifs">Objectifs</a>
+        <a href="#comptabilite">Comptabilite</a>
+        <a href="#concepts">Idees</a>
+      </div>
+    </div>
+  </nav>
+
+  <header>
+    <div class="container hero">
+      <div>
+        <div class="badge">Présentation du projet</div>
+        <h1>Esthétique <span>du Bronx</span></h1>
+        <p>
+          Un salon créé par les soeurs Cobain avec une vraie envie : monter un lieu stylé, vivant et connu dans tout le Bronx.
+        </p>
+        <div class="tags">
+          <div class="tag">Imani Cobain</div>
+          <div class="tag">Keylani Cobain</div>
+          <div class="tag">Les Cobain</div>
+          <div class="tag">Bronx Roots</div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><strong>2</strong><span>Jumelles</span></div>
+        <div class="stat"><strong>Bronx</strong><span>Quartier</span></div>
+        <div class="stat"><strong>Salon</strong><span>Activite</span></div>
+        <div class="stat"><strong>Incontournable</strong><span>Ambition</span></div>
+      </div>
+    </div>
+  </header>
+
+  <section id="sommaire">
+    <div class="container">
+      <h2>Sommaire</h2>
+      <p class="intro">Voici la structure complète du dossier de reprise pour l'Esthétique du Bronx.</p>
+      <div class="sommaire">
+        <a href="#direction"><strong>Qui est derrière le projet</strong><br />Qui sont les personnes à la tête du projet et leurs rôles.</a>
+        <a href="#vision"><strong>Notre vision</strong><br />Nos valeurs, notre philosophie et la direction que nous voulons donner.</a>
+        <a href="#motivations"><strong>Pourquoi on fait ça</strong><br />Pourquoi nous souhaitons reprendre l'Esthétique du Bronx et développer ce projet.</a>
+        <a href="#organisation"><strong>Comment on tourne</strong><br />La répartition des rôles, les responsabilités et la structure interne.</a>
+        <a href="#objectifs"><strong>Nos objectifs</strong><br />Court terme, moyen terme et long terme.</a>
+        <a href="#comptabilite"><strong>Côté budget</strong><br />Fonds disponibles, dépenses et stratégie de rentabilité.</a>
+        <a href="#concepts"><strong>Nos idées</strong><br />Événements et actions prévues pour dynamiser l'entreprise.</a>
+        <a href="#histoire"><strong>Notre histoire</strong><br />Le parcours d'Imani et Keylani Cobain.</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="histoire">
+    <div class="container">
+      <h2>Notre histoire</h2>
+      <p class="intro">
+        Imani et Keylani Cobain sont nées le 28 novembre 2003 à New York, entre Manhattan, Harlem et le Bronx.
+        Elles ont grandi dans un cadre instable, marqué par les disputes, les coups, les manipulations et l'absence d'une vraie stabilité familiale.
+        Très tôt, elles se sont construites ensemble, comme deux confidentes qui n'avaient pas besoin de tout dire pour se comprendre.
+      </p>
+      <p class="intro">
+        Dans leur petit espace, elles créaient déjà leur monde : coiffure, onglerie, stylisme, essais, idées, looks et transformations.
+        Leur frère était à la fois leur cobaye, leur protecteur et leur repère. Après une scène trop violente qui a tout changé,
+        les jumelles ont décidé de partir loin, avec dans la tête une blessure impossible à effacer et une envie de reprendre le contrôle.
+      </p>
+    </div>
+  </section>
+
+  <section id="direction">
+    <div class="container">
+      <h2>Qui est derrière le projet</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Imani Cobain - Ma'Killa</h3>
+          <p>
+            Imani Cobain, connue sous le nom de Ma'Killa, veut prendre la tête du salon. Elle veut transformer tout ce qu'elle a vécu en quelque chose de propre : un business solide, stylé et respecté.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Keylani Cobain</h3>
+          <p>
+            Keylani est la jumelle d'Imani. Elle a le même vécu, la même mentalité et la même envie de réussir. Elle sera importante pour l'ambiance du salon, les clientes, les idées et l'image générale.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="vision">
+    <div class="container">
+      <h2>Notre vision</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Notre vision</h3>
+          <p>
+            L'Esthétique du Bronx ne sera pas juste un salon. On veut un endroit où les gens viennent se refaire, se sentir bien et ressortir avec confiance.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Notre identité</h3>
+          <p>
+            Le salon doit mélanger beauté, style et énergie du quartier. On veut une image forte, moderne et que tout le monde reconnaît direct.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="motivations">
+    <div class="container">
+      <h2>Pourquoi on fait ça</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Pourquoi ce projet ?</h3>
+          <p>
+            Parce qu'on n'a pas grandi dans le confort. On a appris à se débrouiller avec peu. Ce salon, c'est une façon de transformer le passé en quelque chose de réel et rentable.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Notre force</h3>
+          <p>
+            Leur force, c'est leur lien, leur créativité et tout ce qu'elles ont traversé. Elles savent tomber, se relever et avancer. C'est cette énergie qu'on veut dans le salon.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="organisation">
+    <div class="container">
+      <h2>Comment on tourne</h2>
+      <div class="grid-3">
+        <div class="mini-card">
+          <h3>Direction</h3>
+          <ul>
+            <li>Gestion générale du salon</li>
+            <li>Décisions importantes</li>
+            <li>Encadrement de l'équipe</li>
+          </ul>
+        </div>
+        <div class="mini-card dark">
+          <h3>Prestations</h3>
+          <ul>
+            <li>Coiffure</li>
+            <li>Onglerie</li>
+            <li>Stylisme et conseil image</li>
+          </ul>
+        </div>
+        <div class="mini-card dark">
+          <h3>Gestion</h3>
+          <ul>
+            <li>Planning et rendez-vous</li>
+            <li>Stocks et produits</li>
+            <li>Communication et image</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="objectifs">
+    <div class="container">
+      <h2>Nos objectifs</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Court terme</h3>
+          <ul>
+            <li>Remettre le salon propre, actif et accueillant</li>
+            <li>Créer une identité visuelle forte</li>
+            <li>Recruter une petite équipe fiable</li>
+            <li>Relancer les rendez-vous et la clientèle locale</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Moyen terme</h3>
+          <ul>
+            <li>Développer une clientèle fidèle</li>
+            <li>Mettre en place des offres beauté complètes</li>
+            <li>Créer des partenariats avec commerces et événements</li>
+            <li>Former les nouvelles recrues aux standards du salon</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Long terme</h3>
+          <ul>
+            <li>Devenir le salon esthétique de référence du Bronx</li>
+            <li>Créer une vraie marque autour des Cobain</li>
+            <li>Organiser des événements mode, beauté et street luxe</li>
+            <li>Construire une entreprise stable, rentable et reconnue</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="comptabilite">
+    <div class="container">
+      <h2>Côté budget</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Fonds et ressources</h3>
+          <ul>
+            <li>Investissement de départ</li>
+            <li>Apport de la direction</li>
+            <li>Revenus issus des prestations</li>
+            <li>Vente de produits beauté et soins</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Dépenses prévues</h3>
+          <ul>
+            <li>Salaires</li>
+            <li>Produits coiffure et esthétique</li>
+            <li>Matériel professionnel</li>
+            <li>Décoration, communication et image</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="concepts">
+    <div class="container">
+      <h2>Nos idées</h2>
+      <div class="grid-3">
+        <div class="mini-card">
+          <h3>Événements</h3>
+          <ul>
+            <li>Journées glow up</li>
+            <li>Défilés street luxe</li>
+            <li>Soirées beauté privées</li>
+          </ul>
+        </div>
+        <div class="mini-card dark">
+          <h3>Concepts clients</h3>
+          <ul>
+            <li>Carte fidélité</li>
+            <li>Pack coiffure + ongles</li>
+            <li>Offres habitués et VIP</li>
+          </ul>
+        </div>
+        <div class="mini-card dark">
+          <h3>Concepts internes</h3>
+          <ul>
+            <li>Employé du mois</li>
+            <li>Formation des recrues</li>
+            <li>Prime qualité et régularité</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Esthétique du Bronx - Les Cobain
+  </footer>
+</body>
+</html>
